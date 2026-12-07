@@ -12,7 +12,7 @@ from tvac.runtime_config import exclude_amplifier
 
 HERE = Path(__file__).parent.resolve()
 
-UI_TAB_ORDER = ["heaters", "piezos", "strain_gauges", "observations"]
+UI_TAB_ORDER = ["heaters", "piezos", "strain_gauges", "thermal_cycling", "observations"]
 
 
 def _wait_for_ready(self, timeout: float = 60.0):
@@ -58,6 +58,8 @@ def tvac_ui():
         cmd_str += " --module-path tvac.tasks.tvac.piezos"
     if "labjack_t7" in setup.gse:
         cmd_str += " --module-path tvac.tasks.tvac.strain_gauges"
+    if "tvac" in setup.gse:
+        cmd_str += " --module-path tvac.tasks.tvac.thermal_cycling"
 
     cmd_str += (
         f" --module-path tvac.tasks.tvac.observations"
