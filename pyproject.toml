@@ -46,6 +46,7 @@ cubespec-tvac-ts = 'egse.version:get_version_installed'
 
 [project.scripts]
 update_tvac = "scripts.update_tvac:cli"
+thermal_cycle = "tvac.thermal_cycling_cli:app"
 
 [project.gui-scripts]
 tvac_ui = 'tvac.tasks.tvac.__init__:tvac_ui'
@@ -56,3 +57,8 @@ packages = ["src/tvac"]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
